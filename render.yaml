@@ -21,16 +21,16 @@ services:
       - key: DEMO_MODE
         value: "true"
       - key: GEMINI_API_KEY
-        sync: false
+        value: ""
       - key: ZOHO_CLIENT_ID
-        sync: false
+        value: ""
       - key: ZOHO_CLIENT_SECRET
-        sync: false
+        value: ""
       - key: ZOHO_REDIRECT_URI
-        sync: false
+        value: ""
       - key: ZOHO_ORGANIZATION_ID
-        sync: false
+        value: ""
       - key: ZOHO_REFRESH_TOKEN
-        sync: false
+        value: ""
       - key: APP_AUTH_TOKEN
-        sync: false
+        value: ""
