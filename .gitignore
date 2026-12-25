@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+zoho_tokens.json
+
+# Flutter / Android build outputs
+android_app/build/
+android_app/.dart_tool/
+android_app/.flutter-plugins*
+android_app/android/.gradle/
+android_app/android/local.properties
+*.apk
+*.aab
+*.iml
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
