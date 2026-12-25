@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,8 +36,24 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
+      - name: Prepare APK filename
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/ZohoBooksAI.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: zoho-books-ai-agent-apk
-          path: android_app/build/app/outputs/flutter-apk/app-release.apk
+          path: android_app/build/app/outputs/flutter-apk/ZohoBooksAI.apk
+
+      - name: Publish GitHub Release with direct APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Zoho Books AI Agent v1.0.0
+          body: |
+            **Zoho Books AI Agent (Marathi & English Voice/Photo Android App)**
+
+            Tap **ZohoBooksAI.apk** below to download directly on any Android phone (Android 7.0+).
+            After downloading, allow **Install unknown apps** when prompted, then tap **Install**.
+          files: android_app/build/app/outputs/flutter-apk/ZohoBooksAI.apk
+          make_latest: "true"
