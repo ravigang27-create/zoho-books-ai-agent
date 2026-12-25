@@ -4,12 +4,11 @@ services:
     runtime: docker
     plan: free
     rootDir: backend
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: Dockerfile
     healthCheckPath: /health
-    autoDeploy: true
     envVars:
       - key: HOST
-        value: "0.0.0.0"
+        value: 0.0.0.0
       - key: DATA_DIR
         value: /app/data
       - key: GEMINI_MODEL
@@ -20,17 +19,3 @@ services:
         value: ZohoBooks.fullaccess.all
       - key: DEMO_MODE
         value: "true"
-      - key: GEMINI_API_KEY
-        value: ""
-      - key: ZOHO_CLIENT_ID
-        value: ""
-      - key: ZOHO_CLIENT_SECRET
-        value: ""
-      - key: ZOHO_REDIRECT_URI
-        value: ""
-      - key: ZOHO_ORGANIZATION_ID
-        value: ""
-      - key: ZOHO_REFRESH_TOKEN
-        value: ""
-      - key: APP_AUTH_TOKEN
-        value: ""
